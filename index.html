@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Afinador de Instrumentos Musicales</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <div class="glow-backdrop"></div>
+    <div class="app-container">
+        <header>
+            <h1>Afinador Web</h1>
+            <p class="subtitle">Afinador cromático y por instrumentos de alta precisión</p>
+        </header>
+
+        <main>
+            <!-- Panel de selección de instrumento -->
+            <section class="instrument-selector-section" aria-label="Selección de instrumento">
+                <div class="section-title">Selecciona tu Instrumento</div>
+                <div class="instrument-grid">
+                    <button class="instrument-btn active" data-instrument="guitar">
+                        <span class="icon">🎸</span>
+                        <span class="label">Guitarra</span>
+                    </button>
+                    <button class="instrument-btn" data-instrument="ukulele">
+                        <span class="icon">🪕</span>
+                        <span class="label">Ukelele</span>
+                    </button>
+                    <button class="instrument-btn" data-instrument="violin">
+                        <span class="icon">🎻</span>
+                        <span class="label">Violín</span>
+                    </button>
+                    <button class="instrument-btn" data-instrument="bass">
+                        <span class="icon">🎸</span>
+                        <span class="label">Bajo</span>
+                    </button>
+                    <button class="instrument-btn" data-instrument="chromatic">
+                        <span class="icon">🎵</span>
+                        <span class="label">Cromático</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Sección principal del afinador -->
+            <section class="tuner-core-section">
+                <!-- Visualización de las cuerdas del instrumento actual -->
+                <div id="strings-container" class="strings-visualizer">
+                    <!-- Cuerdas se inyectarán dinámicamente con JS -->
+                </div>
+
+                <!-- Contenedor del Dial del afinador -->
+                <div class="dial-container">
+                    <div class="gauge-wrapper">
+                        <!-- SVG del Dial con marcas y aguja -->
+                        <svg class="gauge-svg" viewBox="0 0 200 120" id="gauge-svg">
+                            <!-- Arco de fondo -->
+                            <path class="gauge-track" d="M20,100 A80,80 0 0,1 180,100" fill="none" stroke-width="6" stroke-linecap="round"/>
+                            
+                            <!-- Zonas de tolerancia (Verde central, Rojo laterales) -->
+                            <!-- Arco Rojo Izquierdo -->
+                            <path class="gauge-zone zone-left" d="M20,100 A80,80 0 0,1 92,20.4" fill="none" stroke-width="6" stroke-linecap="round"/>
+                            <!-- Arco Verde Central (Aproximadamente de -3 a +3 cents, mapeado a ángulo) -->
+                            <path class="gauge-zone zone-center" d="M92,20.4 A80,80 0 0,1 108,20.4" fill="none" stroke-width="8" stroke-linecap="round"/>
+                            <!-- Arco Rojo Derecho -->
+                            <path class="gauge-zone zone-right" d="M108,20.4 A80,80 0 0,1 180,100" fill="none" stroke-width="6" stroke-linecap="round"/>
+
+                            <!-- Marcas de escala -->
+                            <g class="gauge-ticks">
+                                <!-- Generados en SVG -->
+                                <line x1="20" y1="100" x2="26" y2="100" />
+                                <line x1="31" y1="73" x2="36" y2="71" />
+                                <line x1="51" y1="50" x2="55" y2="46" />
+                                <line x1="77" y1="31" x2="79" y2="25" />
+                                <line x1="100" y1="20" x2="100" y2="26" class="tick-center" />
+                                <line x1="123" y1="31" x2="121" y2="25" />
+                                <line x1="149" y1="50" x2="145" y2="46" />
+                                <line x1="169" y1="73" x2="164" y2="71" />
+                                <line x1="180" y1="100" x2="174" y2="100" />
+                            </g>
+
+                            <!-- Textos del dial -->
+                            <text x="18" y="112" class="gauge-label">-50</text>
+                            <text x="100" y="15" class="gauge-label label-center">0</text>
+                            <text x="182" y="112" class="gauge-label">+50</text>
+
+                            <!-- Punto pivote de la aguja -->
+                            <circle cx="100" cy="100" r="5" class="needle-pivot" />
+
+                            <!-- Aguja del afinador -->
+                            <g class="needle-group" id="needle-group">
+                                <line x1="100" y1="100" x2="100" y2="24" class="needle-line" id="needle" />
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Nota y frecuencia principal -->
+                    <div class="note-display-wrapper">
+                        <div id="detected-note" class="detected-note">-</div>
+                        <div id="target-cents-label" class="cents-label">Fuera de rango</div>
+                    </div>
+                </div>
+
+                <!-- Estadísticas y detalles en tiempo real -->
+                <div class="stats-panel">
+                    <div class="stat-card">
+                        <span class="stat-title">Frecuencia</span>
+                        <span id="detected-freq" class="stat-value">0.0 <span class="unit">Hz</span></span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-title">Frec. Objetivo</span>
+                        <span id="target-freq" class="stat-value">0.0 <span class="unit">Hz</span></span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-title">Desviación</span>
+                        <span id="cents-deviation" class="stat-value">0 <span class="unit">cents</span></span>
+                    </div>
+                </div>
+
+                <!-- Botón de Activación -->
+                <div class="tuner-action">
+                    <button id="toggle-tuner-btn" class="action-btn">
+                        <span class="btn-icon">🎤</span>
+                        <span class="btn-text">Iniciar Afinador</span>
+                    </button>
+                    <div id="status-message" class="status-msg">Haz clic en Iniciar para otorgar acceso al micrófono</div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Diseñado con HTML, CSS y JS Puro. Tolerancia de oído humano: ±3 cents.</p>
+        </footer>
+    </div>
+</body>
+</html>

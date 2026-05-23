@@ -1,0 +1,489 @@
+/* ==========================================================================
+   Afinador Web - CSS Premium
+   ========================================================================== */
+
+/* Variables de Diseño System */
+:root {
+    --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    /* Colores en HSL */
+    --bg-dark: hsl(222, 47%, 7%);
+    --panel-bg: hsla(223, 47%, 12%, 0.7);
+    --panel-border: hsla(223, 40%, 25%, 0.4);
+    
+    --text-primary: hsl(210, 40%, 98%);
+    --text-secondary: hsl(215, 20%, 70%);
+    --text-muted: hsl(215, 15%, 50%);
+
+    /* Colores de Estado */
+    --color-danger: hsl(355, 85%, 55%);
+    --color-danger-glow: hsla(355, 85%, 55%, 0.15);
+    
+    --color-success: hsl(145, 80%, 45%);
+    --color-success-glow: hsla(145, 80%, 45%, 0.2);
+
+    --color-primary: hsl(210, 100%, 60%);
+    --color-primary-glow: hsla(210, 100%, 60%, 0.15);
+
+    --needle-color: var(--color-danger);
+    --glow-color: var(--color-danger-glow);
+    
+    /* Sombras y transiciones */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.5);
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Modo Afinado (Verde) */
+body.in-tune {
+    --needle-color: var(--color-success);
+    --glow-color: var(--color-success-glow);
+}
+
+/* Reset de estilos */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+    padding: 20px;
+}
+
+/* Efecto de Luces de Fondo (Glow) */
+.glow-backdrop {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, var(--glow-color) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 0;
+    transition: background var(--transition-normal);
+}
+
+/* Contenedor Principal (Glassmorphism) */
+.app-container {
+    width: 100%;
+    max-width: 680px;
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 24px;
+    padding: 35px 30px;
+    box-shadow: var(--shadow-lg);
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Cabecera */
+header {
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, var(--text-primary) 30%, var(--text-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+}
+
+/* Secciones generales */
+.section-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+/* Selector de Instrumentos */
+.instrument-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 10px;
+}
+
+.instrument-btn {
+    background: hsla(223, 40%, 18%, 0.4);
+    border: 1px solid var(--panel-border);
+    border-radius: 14px;
+    padding: 12px 8px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    transition: all var(--transition-fast);
+}
+
+.instrument-btn .icon {
+    font-size: 1.5rem;
+    transition: transform var(--transition-fast);
+}
+
+.instrument-btn .label {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.instrument-btn:hover {
+    background: hsla(223, 40%, 25%, 0.6);
+    border-color: hsla(210, 100%, 60%, 0.3);
+    color: var(--text-primary);
+}
+
+.instrument-btn:hover .icon {
+    transform: scale(1.15);
+}
+
+.instrument-btn.active {
+    background: var(--color-primary-glow);
+    border-color: var(--color-primary);
+    color: var(--text-primary);
+    box-shadow: 0 0 15px rgba(30, 144, 255, 0.15);
+}
+
+/* Visualizador de Cuerdas */
+.strings-visualizer {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    min-height: 48px;
+}
+
+.string-card {
+    background: hsla(223, 40%, 18%, 0.3);
+    border: 1px solid var(--panel-border);
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: var(--font-mono);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    position: relative;
+}
+
+.string-card .string-note {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+.string-card .string-octave {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    position: absolute;
+    bottom: 5px;
+}
+
+.string-card:hover {
+    border-color: var(--text-muted);
+}
+
+.string-card.active {
+    background: var(--color-danger);
+    border-color: var(--color-danger);
+    box-shadow: 0 0 12px var(--color-danger-glow);
+}
+
+.string-card.active .string-note, 
+.string-card.active .string-octave {
+    color: var(--bg-dark);
+}
+
+body.in-tune .string-card.active {
+    background: var(--color-success);
+    border-color: var(--color-success);
+    box-shadow: 0 0 15px var(--color-success-glow);
+}
+
+/* Dial y Contenedor del Afinador */
+.dial-container {
+    background: hsla(223, 47%, 9%, 0.5);
+    border: 1px solid var(--panel-border);
+    border-radius: 20px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.gauge-wrapper {
+    width: 100%;
+    max-width: 320px;
+}
+
+.gauge-svg {
+    width: 100%;
+    height: auto;
+}
+
+/* Elementos del SVG */
+.gauge-track {
+    stroke: hsla(223, 20%, 25%, 0.3);
+}
+
+.gauge-zone {
+    opacity: 0.15;
+    transition: opacity var(--transition-normal);
+}
+
+/* Resaltado de zonas según el estado */
+.zone-left, .zone-right {
+    stroke: var(--color-danger);
+}
+
+.zone-center {
+    stroke: var(--color-success);
+}
+
+/* En sintonía: se destaca la zona central, si no, se apaga */
+body.in-tune .zone-center {
+    opacity: 0.8;
+}
+
+body:not(.in-tune) .zone-left, 
+body:not(.in-tune) .zone-right {
+    /* Destella levemente o se mantiene visible */
+    opacity: 0.3;
+}
+
+.gauge-ticks line {
+    stroke: hsla(223, 20%, 50%, 0.4);
+    stroke-width: 1.5px;
+}
+
+.gauge-ticks line.tick-center {
+    stroke: var(--color-success);
+    stroke-width: 2.5px;
+}
+
+.gauge-label {
+    fill: var(--text-muted);
+    font-size: 8px;
+    font-family: var(--font-mono);
+    text-anchor: middle;
+}
+
+.gauge-label.label-center {
+    fill: var(--color-success);
+    font-weight: 700;
+}
+
+/* Aguja */
+.needle-pivot {
+    fill: var(--needle-color);
+    transition: fill var(--transition-normal);
+}
+
+.needle-line {
+    stroke: var(--needle-color);
+    stroke-width: 2px;
+    stroke-linecap: round;
+    transition: stroke var(--transition-normal);
+}
+
+/* Animación física de la aguja con transform-origin en el centro del dial (100px, 100px) */
+.needle-group {
+    transform-origin: 100px 100px;
+    /* transition: 0.12s para emular movimiento analógico inercial */
+    transition: transform 0.12s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transform: rotate(0deg);
+}
+
+/* Información de Nota Detectada */
+.note-display-wrapper {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.detected-note {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1;
+    font-family: var(--font-sans);
+    color: var(--needle-color);
+    text-shadow: 0 0 20px var(--glow-color);
+    transition: color var(--transition-normal), text-shadow var(--transition-normal);
+    min-height: 64px;
+}
+
+.cents-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+    margin-top: 5px;
+}
+
+body.in-tune .cents-label {
+    color: var(--color-success);
+}
+
+/* Panel de estadísticas adicionales */
+.stats-panel {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.stat-card {
+    background: hsla(223, 40%, 18%, 0.2);
+    border: 1px solid var(--panel-border);
+    border-radius: 14px;
+    padding: 12px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.stat-title {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.stat-value {
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.stat-value .unit {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+/* Botón de Acción Principal */
+.tuner-action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.action-btn {
+    background: linear-gradient(135deg, var(--color-primary), hsl(210, 100%, 50%));
+    border: none;
+    border-radius: 14px;
+    padding: 16px 36px;
+    color: white;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1.05rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 15px hsla(210, 100%, 50%, 0.3);
+    transition: all var(--transition-fast);
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px hsla(210, 100%, 50%, 0.45);
+}
+
+.action-btn:active {
+    transform: translateY(1px);
+}
+
+.action-btn.listening {
+    background: linear-gradient(135deg, var(--color-danger), hsl(355, 80%, 45%));
+    box-shadow: 0 4px 15px hsla(355, 85%, 55%, 0.3);
+}
+
+.action-btn.listening:hover {
+    box-shadow: 0 6px 20px hsla(355, 85%, 55%, 0.45);
+}
+
+.status-msg {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-align: center;
+    max-width: 80%;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    border-top: 1px solid var(--panel-border);
+    padding-top: 20px;
+}
+
+footer p {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* Adaptación para pantallas pequeñas */
+@media (max-width: 520px) {
+    .app-container {
+        padding: 20px 15px;
+        gap: 20px;
+    }
+    
+    header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .instrument-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .stats-panel {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .stat-card {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 10px 15px;
+    }
+}
